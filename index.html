@@ -1,0 +1,578 @@
+﻿<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Firma Ta — Servicii complete de construcții</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #061c3d;
+      --yellow: #f5c518;
+      --bg-soft: #f0f2f5;
+      --text: #1b2430;
+      --muted: #647082;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--text);
+      background: #fff;
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    .container { width: min(1160px, 92%); margin: 0 auto; }
+
+    /* TOPBAR */
+    header {
+      background: var(--navy);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 3px solid var(--yellow);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo span { color: var(--yellow); }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--yellow); }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-block;
+      padding: 12px 26px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 4px;
+      transition: 0.2s ease;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-navy:hover { background: #0d2e60; }
+    .btn-yellow { background: var(--yellow); color: var(--navy); }
+    .btn-yellow:hover { background: #e0b20e; }
+
+    /* SECTION HEADINGS */
+    .sec-head { text-align: center; margin-bottom: 42px; }
+    .sec-kicker {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--navy);
+      position: relative;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+    .sec-kicker::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 3px;
+      background: var(--yellow);
+      border-radius: 2px;
+    }
+    .sec-title {
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      font-weight: 800;
+      color: #111827;
+    }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      min-height: 520px;
+      background: linear-gradient(90deg, #fff 60%, #f7f9fc 100%);
+      overflow: hidden;
+    }
+    .hero-img-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero-img-wrap::after {
+      content: "";
+      position: absolute;
+      top: 0; right: -42px;
+      width: 90px; height: 115%;
+      background: var(--yellow);
+      transform: skewX(-12deg);
+    }
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 60px 8% 60px 7%;
+    }
+    .hero-content h1 {
+      font-size: clamp(2.1rem, 4vw, 3.3rem);
+      font-weight: 800;
+      line-height: 1.12;
+      margin: 12px 0 18px;
+      color: #111827;
+    }
+    .hero-content p {
+      color: var(--muted);
+      max-width: 460px;
+      margin-bottom: 28px;
+      font-size: 0.96rem;
+    }
+
+    /* ABOUT */
+    .about { padding: 80px 0; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .about-text h2 {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.18;
+      margin: 10px 0 16px;
+    }
+    .about-text p { color: var(--muted); margin-bottom: 26px; font-size: 0.95rem; }
+    .about-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .about-media { position: relative; }
+    .about-media img {
+      width: 100%;
+      border-radius: 6px;
+      object-fit: cover;
+      height: 360px;
+    }
+    .exp-badge {
+      position: absolute;
+      top: -18px;
+      left: 24px;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: var(--yellow);
+      color: var(--navy);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(6,28,61,0.18);
+      text-align: center;
+      line-height: 1.05;
+    }
+    .exp-badge strong { font-size: 1.8rem; }
+    .exp-badge span { font-size: 0.65rem; letter-spacing: 0.05em; text-transform: uppercase; }
+
+    /* SERVICES */
+    .services { padding: 72px 0; background: var(--bg-soft); }
+    .srv-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .srv-card {
+      background: #fff;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+      transition: transform 0.2s ease;
+    }
+    .srv-card:hover { transform: translateY(-4px); }
+    .srv-card img { width: 100%; height: 170px; object-fit: cover; }
+    .srv-label {
+      background: var(--yellow);
+      color: var(--navy);
+      padding: 14px 16px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    /* PROJECTS */
+    .projects { padding: 80px 0; }
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .proj-grid img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+    .proj-cta { text-align: center; }
+
+    /* TESTIMONIALS */
+    .testimonials { padding: 72px 0; background: var(--bg-soft); }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr 1.1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .testi-intro h2 { font-size: 1.9rem; font-weight: 800; margin: 8px 0 12px; line-height: 1.2; }
+    .testi-intro p { font-size: 0.9rem; color: var(--muted); }
+    .testi-card {
+      background: #fff;
+      padding: 26px;
+      border-radius: 6px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.04);
+      font-size: 0.9rem;
+      color: #374151;
+    }
+    .testi-card strong { display: block; margin-top: 14px; color: var(--navy); }
+
+    /* CONTACT STRIP */
+    .contact-strip { background: var(--navy); color: #fff; padding: 48px 0; }
+    .strip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .strip-box {
+      border: 1px solid rgba(245,197,24,0.45);
+      padding: 26px 20px;
+      text-align: center;
+      border-radius: 4px;
+    }
+    .strip-icon {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--yellow);
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .strip-box h4 { font-size: 1rem; margin-bottom: 4px; }
+    .strip-box p { font-size: 0.9rem; color: #d5deea; }
+
+    /* TEAM */
+    .team { padding: 76px 0; background: var(--bg-soft); }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .team-card { background: #fff; border-radius: 4px; overflow: hidden; }
+    .team-card img { width: 100%; height: 280px; object-fit: cover; }
+    .team-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px;
+    }
+    .team-meta h4 { font-size: 1rem; font-weight: 700; }
+    .team-meta span { font-size: 0.82rem; color: var(--muted); }
+    .team-share {
+      width: 34px; height: 34px;
+      background: var(--navy);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      border-radius: 3px;
+    }
+
+    /* BLOG */
+    .blog { padding: 76px 0; }
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .blog-card {
+      background: #fff;
+      border: 1px solid #eceff4;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .blog-card img { width: 100%; height: 190px; object-fit: cover; }
+    .blog-body { padding: 18px; }
+    .blog-date { font-size: 0.78rem; color: var(--muted); }
+    .blog-body h4 { font-size: 1rem; font-weight: 700; margin: 8px 0 12px; }
+    .blog-body a { font-size: 0.86rem; font-weight: 700; color: var(--navy); }
+
+    /* FOOTER */
+    footer { background: var(--navy); color: #cbd5e1; padding: 56px 0 22px; font-size: 0.88rem; }
+    .foot-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+      gap: 32px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    footer h4 { color: #fff; margin-bottom: 14px; font-size: 0.98rem; }
+    footer ul { list-style: none; display: grid; gap: 8px; }
+    footer ul a:hover { color: var(--yellow); }
+    .copyright { text-align: center; padding-top: 20px; font-size: 0.8rem; color: #94a3b8; }
+
+    @media (max-width: 960px) {
+      .hero, .about-grid, .testi-grid, .foot-grid { grid-template-columns: 1fr; }
+      .hero-img-wrap::after { display: none; }
+      .srv-grid, .proj-grid { grid-template-columns: repeat(2, 1fr); }
+      .strip-grid, .team-grid, .blog-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">▲ <span>FIRMA</span> TA</a>
+      <nav class="nav-links">
+        <a href="#despre">Despre noi</a>
+        <a href="#servicii">Servicii</a>
+        <a href="#proiecte">Proiecte</a>
+        <a href="#echipa">Echipă</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-img-wrap">
+      <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80" alt="Echipă construcții">
+    </div>
+    <div class="hero-content">
+      <span class="sec-kicker">Bun venit</span>
+      <h1>Servicii complete de construcții.</h1>
+      <p>Oferim planificare, execuție la cheie, renovări interioare, instalații și management de șantier cu termene respectate și garanție contractuală.</p>
+      <div><a href="#servicii" class="btn btn-navy">Descoperă mai mult</a></div>
+    </div>
+  </section>
+
+  <section class="about" id="despre">
+    <div class="container about-grid">
+      <div class="about-text">
+        <span class="sec-kicker">Despre noi</span>
+        <h2>Transformăm planul tău în realitate</h2>
+        <p>Echipa noastră execută proiecte rezidențiale și comerciale cu materiale certificate, devize transparente și supervizare permanentă pe șantier.</p>
+        <div class="about-btns">
+          <a href="#proiecte" class="btn btn-navy">Vezi proiectele</a>
+          <a href="#contact" class="btn btn-yellow">Contactează-ne</a>
+        </div>
+      </div>
+      <div class="about-media">
+        <div class="exp-badge"><strong>15+</strong><span>Ani exp.</span></div>
+        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1000&q=80" alt="Ingineri construcții">
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="servicii">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-kicker">Ce facem</span>
+        <h2 class="sec-title">Serviciile noastre</h2>
+      </div>
+      <div class="srv-grid">
+        <div class="srv-card">
+          <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=600&q=80" alt="Construcții civile">
+          <div class="srv-label">Construcții civile</div>
+        </div>
+        <div class="srv-card">
+          <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=600&q=80" alt="Instalații electrice">
+          <div class="srv-label">Instalații electrice</div>
+        </div>
+        <div class="srv-card">
+          <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=600&q=80" alt="Renovări și finisaje">
+          <div class="srv-label">Renovări & finisaje</div>
+        </div>
+        <div class="srv-card">
+          <img src="https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?auto=format&fit=crop&w=600&q=80" alt="Pardoseli și placări">
+          <div class="srv-label">Pardoseli & placări</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="projects" id="proiecte">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-kicker">Portofoliu</span>
+        <h2 class="sec-title">Proiecte recente</h2>
+      </div>
+      <div class="proj-grid">
+        <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=500&q=80" alt="Proiect 1">
+        <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=500&q=80" alt="Proiect 2">
+        <img src="https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?auto=format&fit=crop&w=500&q=80" alt="Proiect 3">
+        <img src="https://images.unsplash.com/photo-1508450859948-4e04fabaa4ea?auto=format&fit=crop&w=500&q=80" alt="Proiect 4">
+        <img src="https://images.unsplash.com/photo-1541976590-713941681591?auto=format&fit=crop&w=500&q=80" alt="Proiect 5">
+        <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=500&q=80" alt="Proiect 6">
+        <img src="https://images.unsplash.com/photo-1517581177682-a085bb7ffb15?auto=format&fit=crop&w=500&q=80" alt="Proiect 7">
+        <img src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?auto=format&fit=crop&w=500&q=80" alt="Proiect 8">
+      </div>
+      <div class="proj-cta"><a href="#contact" class="btn btn-navy">Solicită ofertă</a></div>
+    </div>
+  </section>
+
+  <section class="testimonials">
+    <div class="container testi-grid">
+      <div class="testi-intro">
+        <span class="sec-kicker">Testimoniale</span>
+        <h2>Ce spun clienții despre noi</h2>
+        <p>Peste 95% rată de satisfacție din proiecte rezidențiale și comerciale predate la timp.</p>
+      </div>
+      <div class="testi-card">
+        „Echipă serioasă, au respectat bugetul și termenul de predare fără surprize. Recomand cu încredere!”
+        <strong>— Andrei M.</strong>
+      </div>
+      <div class="testi-card">
+        „Execuție curată și comunicare foarte bună pe tot parcursul renovării apartamentului.”
+        <strong>— Elena R.</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-strip" id="contact">
+    <div class="container strip-grid">
+      <div class="strip-box">
+        <div class="strip-icon">☎</div>
+        <h4>Telefon</h4>
+        <p>+373 60 000 000</p>
+      </div>
+      <div class="strip-box">
+        <div class="strip-icon">✉</div>
+        <h4>Email</h4>
+        <p>contact@Firma Ta.md</p>
+      </div>
+      <div class="strip-box">
+        <div class="strip-icon">⌖</div>
+        <h4>Adresă</h4>
+        <p>Chișinău, Moldova</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="team" id="echipa">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-kicker">Echipa noastră</span>
+        <h2 class="sec-title">Oamenii din spatele proiectelor</h2>
+      </div>
+      <div class="team-grid">
+        <div class="team-card">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" alt="Membru 1">
+          <div class="team-meta"><div><h4>Ion Popescu</h4><span>Șef de șantier</span></div><span class="team-share">in</span></div>
+        </div>
+        <div class="team-card">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80" alt="Membru 2">
+          <div class="team-meta"><div><h4>Mihai Rusu</h4><span>Inginer constructor</span></div><span class="team-share">in</span></div>
+        </div>
+        <div class="team-card">
+          <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80" alt="Membru 3">
+          <div class="team-meta"><div><h4>Sergiu Vlas</h4><span>Manager proiect</span></div><span class="team-share">in</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blog">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-kicker">Blog & Ghiduri</span>
+        <h2 class="sec-title">Ultimele articole</h2>
+      </div>
+      <div class="blog-grid">
+        <div class="blog-card">
+          <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=600&q=80" alt="Articol 1">
+          <div class="blog-body">
+            <span class="blog-date">20 Dec, 2026</span>
+            <h4>Cum planifici corect bugetul pentru o construcție</h4>
+            <a href="#contact">Citește mai mult →</a>
+          </div>
+        </div>
+        <div class="blog-card">
+          <img src="https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&w=600&q=80" alt="Articol 2">
+          <div class="blog-body">
+            <span class="blog-date">12 Dec, 2026</span>
+            <h4>Renovări interioare fără bătăi de cap</h4>
+            <a href="#contact">Citește mai mult →</a>
+          </div>
+        </div>
+        <div class="blog-card">
+          <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=600&q=80" alt="Articol 3">
+          <div class="blog-body">
+            <span class="blog-date">05 Dec, 2026</span>
+            <h4>Siguranța pe șantier: pașii esențiali</h4>
+            <a href="#contact">Citește mai mult →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <a href="#" class="logo" style="margin-bottom:12px;">▲ <span>FIRMA</span> TA</a>
+          <p>Construcții civile, renovări complete și instalații executate la standarde înalte.</p>
+        </div>
+        <div>
+          <h4>Link-uri rapide</h4>
+          <ul>
+            <li><a href="#despre">Despre noi</a></li>
+            <li><a href="#servicii">Servicii</a></li>
+            <li><a href="#proiecte">Proiecte</a></li>
+            <li><a href="#echipa">Echipă</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Servicii</h4>
+          <ul>
+            <li><a href="#servicii">Construcții civile</a></li>
+            <li><a href="#servicii">Instalații electrice</a></li>
+            <li><a href="#servicii">Renovări interioare</a></li>
+            <li><a href="#servicii">Pardoseli</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li>+373 60 000 000</li>
+            <li>contact@Firma Ta.md</li>
+            <li>Chișinău, Moldova</li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">© 2026 Firma Ta. Toate drepturile rezervate.</div>
+    </div>
+  </footer>
+
+</body>
+</html>
+
